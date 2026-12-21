@@ -1,0 +1,23 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	team_supervisor(team_supervisor)
+	read_portfolio_agent(read_portfolio_agent)
+	search_agent(search_agent)
+	doc_writer_agent(doc_writer_agent)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> team_supervisor;
+	doc_writer_agent -.-> team_supervisor;
+	read_portfolio_agent -.-> team_supervisor;
+	search_agent -.-> team_supervisor;
+	team_supervisor -.-> __end__;
+	team_supervisor -.-> doc_writer_agent;
+	team_supervisor -.-> read_portfolio_agent;
+	team_supervisor -.-> search_agent;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
